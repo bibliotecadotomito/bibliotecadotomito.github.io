@@ -574,6 +574,55 @@
         .cat-modal-head { padding: 20px 20px 14px; }
         .cat-list { grid-template-columns: 1fr; padding: 12px; }
       }
+
+      /* ---------- envio de comprovante no checkout ---------- */
+      .receipt-form { margin: 20px 0 16px; padding: 20px; border: 1px solid var(--line); border-radius: 12px; background: var(--surface-2); }
+      .receipt-form h3 { font-size: 1.18rem; margin-bottom: 6px; }
+      .receipt-form .rf-sub { color: var(--muted); font-size: 0.94rem; margin-bottom: 16px; }
+      .rf-field { margin-bottom: 14px; }
+      .rf-field label { display: block; font-size: 0.86rem; font-weight: 700; margin-bottom: 6px; }
+      .rf-field input[type="text"], .rf-field input[type="email"] {
+        width: 100%; border: 1.5px solid var(--line); border-radius: 8px;
+        background: var(--surface); color: var(--ink); padding: 12px 14px; font-size: 1rem; min-height: 3rem;
+      }
+      .rf-field input[type="text"]:focus, .rf-field input[type="email"]:focus { outline: 2px solid var(--purple); outline-offset: 1px; border-color: var(--purple); }
+      .rf-field input.invalid { border-color: #c0392b; }
+      .rf-hint { color: var(--muted); font-size: 0.84rem; margin-top: 6px; }
+      .rf-file { position: relative; }
+      .rf-file input[type="file"] { position: absolute; width: 1px; height: 1px; opacity: 0; overflow: hidden; }
+      .file-picker {
+        display: flex; align-items: center; gap: 12px; cursor: pointer;
+        border: 1.5px dashed var(--line); border-radius: 8px; background: var(--surface);
+        padding: 14px; min-height: 3.4rem; font-weight: 600;
+      }
+      .file-picker:hover { border-color: var(--purple); }
+      .rf-file input[type="file"]:focus-visible + .file-picker { outline: 2px solid var(--purple); outline-offset: 2px; }
+      .rf-file input[type="file"].invalid + .file-picker { border-color: #c0392b; }
+      .file-picker .fp-icon { flex: none; width: 38px; height: 38px; border-radius: 8px; background: var(--surface-2); display: grid; place-items: center; font-size: 1.05rem; }
+      .file-picker .fp-text { min-width: 0; }
+      .file-picker .fp-name { display: block; word-break: break-all; }
+      .file-picker .fp-action { display: block; color: var(--purple); font-size: 0.86rem; font-weight: 700; }
+      @media (prefers-color-scheme: dark) { .file-picker .fp-action { color: #c9b8ff; } }
+      .btn-send-receipt {
+        width: 100%; background: var(--cta); color: #fff; border: none; border-radius: 8px;
+        padding: 16px; font-weight: 800; font-size: 1.08rem; min-height: 3.5rem; margin-top: 4px;
+        transition: background 0.15s ease;
+      }
+      .btn-send-receipt:hover:not([disabled]) { background: var(--cta-dark); }
+      .btn-send-receipt[disabled] { opacity: 0.6; cursor: default; }
+      .receipt-status { display: none; border-radius: 8px; padding: 13px 15px; margin-top: 14px; font-size: 0.95rem; font-weight: 600; }
+      .receipt-status.show { display: block; }
+      .receipt-status.success { background: rgba(0,163,92,0.12); border: 1px solid rgba(0,163,92,0.55); color: #14532d; }
+      .receipt-status.error { background: rgba(192,57,43,0.1); border: 1px solid rgba(192,57,43,0.55); color: #8c2418; }
+      @media (prefers-color-scheme: dark) {
+        .receipt-status.success { color: #86efac; }
+        .receipt-status.error { color: #fca5a5; }
+      }
+      .receipt-fallback { display: none; margin-top: 10px; font-size: 0.92rem; color: var(--muted); }
+      .receipt-fallback.show { display: block; }
+      .receipt-fallback a { color: var(--purple); font-weight: 700; }
+      @media (prefers-color-scheme: dark) { .receipt-fallback a { color: #c9b8ff; } }
+      @media (max-width: 560px) { .receipt-form { padding: 16px; } }
     </style>
   </head>
   <body>
@@ -701,8 +750,8 @@
           <p class="lead">Três passos e o ebook já tá no teu celular.</p>
           <div class="steps">
             <div class="step"><div class="num">1</div><h3>Escolhe o ebook ou o pack</h3><p>Toca em Comprar no ebook que tu quer, monta teu trio no carrinho pra ganhar 1 grátis — ou leva uma categoria inteira no pack com 40% OFF.</p></div>
-            <div class="step"><div class="num">2</div><h3>Paga no Pix</h3><p>Escaneia o QR Code ou copia o código Pix — já vem com o valor certinho —, paga no app do teu banco conferindo o destinatário Thomas Gonçalves Santos e envia o comprovante.</p></div>
-            <div class="step"><div class="num">3</div><h3>Recebe o PDF</h3><p>Confirmado o pagamento, o ebook em PDF chega pra ti pelo e-mail ou pela rede que tu mandou o comprovante. Abre no celular, tablet ou PC, quantas vezes quiser.</p></div>
+            <div class="step"><div class="num">2</div><h3>Paga no Pix</h3><p>Escaneia o QR Code ou copia o código Pix — já vem com o valor certinho —, paga no app do teu banco conferindo o destinatário Thomas Gonçalves Santos e envia o comprovante pelo botão logo abaixo do código Pix.</p></div>
+            <div class="step"><div class="num">3</div><h3>Recebe o PDF</h3><p>Confirmado o pagamento, o ebook em PDF chega no e-mail que tu informares ao enviar o comprovante. Abre no celular, tablet ou PC, quantas vezes quiser.</p></div>
           </div>
           <div class="guarantee">
             <div class="seal">7 DIAS<br />GARANTIA</div>
@@ -721,7 +770,7 @@
             <details class="faq"><summary>Vão entrar ebooks de outros temas?<span class="chev">▾</span></summary><p class="faq-body">Já são 760 ebooks em 44 categorias — e a biblioteca continua crescendo, sempre no mesmo estilo direto e sem enrolação.</p></details>
             <details class="faq"><summary>Preciso de computador?<span class="chev">▾</span></summary><p class="faq-body">Não. Os ebooks são em PDF e abrem em qualquer celular. Muita coisa dá pra praticar só com o celular; quando um tema pede computador ou material específico, o ebook avisa e mostra o caminho mais simples.</p></details>
             <details class="faq"><summary>Como funcionam as promoções?<span class="chev">▾</span></summary><p class="faq-body">Avulso, o preço depende da faixa do ebook: <b>simples R$ <span data-bind="priceSimples">7,90</span></b>, <b>intermediário R$ <span data-bind="priceInter">9,90</span></b> e <b>completo R$ <span data-bind="priceCompleto">14,90</span></b>. Vale o <b>leve 3, pague 2</b>: a cada 3 no carrinho, o mais barato do trio sai grátis. O pack de uma categoria sai com <b>40% OFF</b> sobre a soma dos preços da categoria.</p></details>
-            <details class="faq"><summary>Como recebo depois de pagar?<span class="chev">▾</span></summary><p class="faq-body">Paga no Pix usando o QR Code ou o código da compra, envia o comprovante pra bibliotecadotomito@gmail.com ou pras redes @bibliotecadotomito e o PDF chega pra ti. É teu pra sempre: lê quantas vezes quiser, em quantos aparelhos quiser.</p></details>
+            <details class="faq"><summary>Como recebo depois de pagar?<span class="chev">▾</span></summary><p class="faq-body">Paga no Pix usando o QR Code ou o código da compra, envia o comprovante pelo formulário logo abaixo do código Pix, informando teu e-mail, e o PDF chega pra ti nesse e-mail. É teu pra sempre: lê quantas vezes quiser, em quantos aparelhos quiser.</p></details>
             <details class="faq"><summary>E se eu não gostar?<span class="chev">▾</span></summary><p class="faq-body">Você tem 7 dias de garantia incondicional. Pediu dentro do prazo, devolvemos todo o valor — vale pra qualquer compra da loja.</p></details>
           </div>
         </div>
@@ -811,6 +860,37 @@
           <div class="pix-code" id="pixCode"></div>
           <button class="btn-copy-code" id="btnCopyCode">Copiar código Pix</button>
           <p class="pix-dest">Destinatário: <b>Thomas Gonçalves Santos</b><br />Confere esse nome no app do teu banco antes de confirmar o pagamento.</p>
+          <section class="receipt-form" aria-labelledby="receiptTitle">
+            <h3 id="receiptTitle">Já pagou? Envie o comprovante</h3>
+            <p class="rf-sub">Preenche aqui embaixo e anexa o comprovante do Pix. O ebook chega no e-mail informado após a confirmação do pagamento.</p>
+            <form id="receiptForm" novalidate>
+              <div class="rf-field">
+                <label for="receiptName">Nome</label>
+                <input type="text" id="receiptName" name="nome" autocomplete="name" placeholder="Teu nome" />
+              </div>
+              <div class="rf-field">
+                <label for="receiptEmail">E-mail para receber o ebook</label>
+                <input type="email" id="receiptEmail" name="email" autocomplete="email" inputmode="email" placeholder="voce@exemplo.com" />
+              </div>
+              <div class="rf-field">
+                <label for="receiptFile">Comprovante do Pix</label>
+                <div class="rf-file">
+                  <input type="file" id="receiptFile" name="comprovante" accept="image/*,.pdf,application/pdf" />
+                  <label class="file-picker" for="receiptFile">
+                    <span class="fp-icon" aria-hidden="true">⬆</span>
+                    <span class="fp-text">
+                      <span class="fp-name" id="receiptFileName">Nenhum arquivo escolhido</span>
+                      <span class="fp-action">Tocar para anexar imagem ou PDF</span>
+                    </span>
+                  </label>
+                </div>
+                <p class="rf-hint">Imagem (foto ou print) ou PDF, até 10 MB.</p>
+              </div>
+              <button type="submit" class="btn-send-receipt" id="btnSendReceipt">Enviar comprovante</button>
+              <div class="receipt-status" id="receiptStatus" role="status" aria-live="polite" tabindex="-1"></div>
+              <p class="receipt-fallback" id="receiptFallback">Se preferir, envia o comprovante para <a id="receiptFallbackLink" href="mailto:bibliotecadotomito@gmail.com">bibliotecadotomito@gmail.com</a> anexando o arquivo e informando teu nome e o e-mail para receber o ebook.</p>
+            </form>
+          </section>
           <p class="pix-label">Chave Pix</p>
           <div class="pix-key">
             <code data-bind="pix">3356371d-f0f9-4121-b3c9-c066a00464a7</code>
@@ -819,10 +899,10 @@
           <ol class="m-steps">
             <li>Escaneia o QR Code ou copia o código Pix acima</li>
             <li>Paga R$ <span id="modalPrice2">7,90</span> no app do teu banco, conferindo o destinatário</li>
-            <li>Envia o comprovante por e-mail ou pelas redes da loja</li>
-            <li>Recebe o PDF do teu ebook</li>
+            <li>Envia o comprovante no formulário logo abaixo do código Pix</li>
+            <li>Recebe o PDF do teu ebook no e-mail informado</li>
           </ol>
-          <p class="receipt-email">Envia o comprovante pra <b>bibliotecadotomito@gmail.com</b> ou pelas redes da loja:</p>
+          <p class="receipt-email">Prefere outro caminho? Envia o comprovante pra <b>bibliotecadotomito@gmail.com</b> ou pelas redes da loja:</p>
           <div class="receipt-actions">
             <button type="button" class="primary" id="btnCopyEmail">Copiar e-mail da loja</button>
             <a href="https://www.tiktok.com/@bibliotecadotomito" target="_blank" rel="noopener">Enviar pelo TikTok · @bibliotecadotomito</a>
@@ -7792,7 +7872,13 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
           var b = ev.target.closest ? ev.target.closest("[data-buy-catpack]") : null;
           if (!b) return;
           var tema = b.dataset.buyCatpack, p = catPack(tema);
-          openModal("Pack " + CATEGORIAS[tema], p.itens.length + (p.itens.length === 1 ? " ebook" : " ebooks") + " em PDF · 40% OFF (de R$ " + fmt(p.soma) + ")", fmt(p.preco));
+          openModal("Pack " + CATEGORIAS[tema], p.itens.length + (p.itens.length === 1 ? " ebook" : " ebooks") + " em PDF · 40% OFF (de R$ " + fmt(p.soma) + ")", fmt(p.preco), [{
+            titulo: "Pack " + CATEGORIAS[tema] + " (" + p.itens.length + (p.itens.length === 1 ? " ebook" : " ebooks") + ")",
+            slug: "pack-" + tema,
+            preco: round2(p.preco),
+            categoria: tema,
+            ebooks: p.itens.map(function (e) { return orderItem(e); })
+          }]);
         });
 
         function render() {
@@ -7834,7 +7920,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
           var add = ev.target.closest ? ev.target.closest("[data-add]") : null;
           if (buy) {
             var e = bySlug(buy.dataset.buySlug);
-            openModal(e.titulo, e.paginas + " páginas · PDF", fmt(priceOf(e)));
+            openModal(e.titulo, e.paginas + " páginas · PDF", fmt(priceOf(e)), [orderItem(e)]);
           } else if (add && carrinho.indexOf(add.dataset.add) === -1) {
             carrinho.push(add.dataset.add);
             showToast("“" + bySlug(add.dataset.add).titulo + "” adicionado ao carrinho");
@@ -7892,7 +7978,8 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
           if (!c.itens.length) return;
           closeCart();
           openModal("Carrinho", c.itens.length + (c.itens.length === 1 ? " ebook" : " ebooks") + " em PDF" +
-            (c.gratis ? " · " + c.gratis + " grátis no leve 3, pague 2" : ""), fmt(c.total));
+            (c.gratis ? " · " + c.gratis + " grátis no leve 3, pague 2" : ""), fmt(c.total),
+            c.itens.map(function (e) { return orderItem(e); }));
         });
 
         /* busca e filtro */
@@ -7997,18 +8084,21 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
 
         /* checkout */
         var modalBack = $("#modalBack");
-        function openModal(item, meta, price) {
+        function openModal(item, meta, price, itens) {
           $("#modalItem").textContent = item + " · " + meta;
           $("#modalPrice").textContent = price;
           $("#modalPrice2").textContent = price;
           lastAmount = parseFloat(String(price).replace(/\./g, "").replace(",", ".")) || 0;
           lastTxid = "TOMITO" + Date.now().toString(36).toUpperCase();
+          lastOrderItems = itens || [];
+          resetReceiptForm();
           renderPix(lastAmount, lastTxid);
           modalBack.classList.add("open");
           document.body.style.overflow = "hidden";
           $("#modalClose").focus();
         }
         function closeModal() {
+          if (receiptSending) { showToast("Aguarda o envio do comprovante terminar."); return; }
           modalBack.classList.remove("open");
           document.body.style.overflow = "";
         }
@@ -8017,7 +8107,11 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
         document.addEventListener("keydown", function (e) { if (e.key === "Escape") { closeModal(); closeCart(); closeCategorias(); } });
 
         /* Pix copia e cola (BR Code / EMV) com o valor exato da compra */
-        var lastAmount = null, lastTxid = "";
+        var lastAmount = null, lastTxid = "", lastOrderItems = [];
+        var receiptSending = false, receiptSent = false;
+        var receiptUploads = {}, receiptUsedPaths = {};
+        function round2(n) { return Math.round(n * 100) / 100; }
+        function orderItem(e) { return { titulo: e.titulo, slug: e.slug, preco: round2(priceOf(e)) }; }
         function emv(id, value) {
           var len = String(value.length);
           if (len.length < 2) len = "0" + len;
@@ -8109,6 +8203,224 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
           } else {
             showToast(key);
           }
+        });
+
+        /* envio de comprovante direto pelo site (Supabase) */
+        var SUPABASE_URL = "https://mwwyhbfqpwfxgswraolh.supabase.co";
+        var SUPABASE_ANON_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im13d3loYmZxcHdmeGdzd3Jhb2xoIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTc0Mzk5MDQsImV4cCI6MjExMzAxNTkwNH0.L4M1x8dQdFE87t_wrNnN_QPovV4m2pM0xlM5sTX9YOo";
+        var RECEIPT_MAX_BYTES = 10 * 1024 * 1024;
+
+        function receiptEls() {
+          return {
+            form: $("#receiptForm"), nome: $("#receiptName"), email: $("#receiptEmail"),
+            file: $("#receiptFile"), fileName: $("#receiptFileName"), btn: $("#btnSendReceipt"),
+            status: $("#receiptStatus"), fallback: $("#receiptFallback"), fallbackLink: $("#receiptFallbackLink")
+          };
+        }
+        function setReceiptStatus(kind, msg) {
+          var els = receiptEls();
+          els.status.className = "receipt-status show " + kind;
+          els.status.textContent = msg;
+          els.fallback.classList.toggle("show", kind === "error");
+        }
+        function clearReceiptStatus() {
+          var els = receiptEls();
+          els.status.className = "receipt-status";
+          els.status.textContent = "";
+          els.fallback.classList.remove("show");
+        }
+        function setReceiptFieldsEnabled(enabled) {
+          var els = receiptEls();
+          els.nome.disabled = !enabled;
+          els.email.disabled = !enabled;
+          els.file.disabled = !enabled;
+          els.btn.disabled = !enabled;
+        }
+        function resetReceiptForm() {
+          var els = receiptEls();
+          if (!els.form) return;
+          var nome = els.nome.value, email = els.email.value;
+          els.form.reset();
+          els.nome.value = nome;
+          els.email.value = email;
+          els.fileName.textContent = "Nenhum arquivo escolhido";
+          els.btn.textContent = "Enviar comprovante";
+          [els.nome, els.email, els.file].forEach(function (el) {
+            el.classList.remove("invalid");
+            el.removeAttribute("aria-invalid");
+          });
+          clearReceiptStatus();
+          setReceiptFieldsEnabled(true);
+          receiptSending = false;
+          receiptSent = false;
+          receiptUploads = {};
+          receiptUsedPaths = {};
+        }
+        function safeFileName(name) {
+          var clean = String(name || "comprovante")
+            .normalize("NFD").replace(/[\u0300-\u036f]/g, "")
+            .replace(/[^a-zA-Z0-9._-]+/g, "-")
+            .replace(/-+/g, "-").replace(/^[-.]+/, "").replace(/[-.]+$/, "");
+          if (!clean) clean = "comprovante";
+          if (clean.length > 80) {
+            var dot = clean.lastIndexOf(".");
+            var ext = dot > 0 ? clean.slice(dot) : "";
+            clean = clean.slice(0, 80 - ext.length) + ext;
+          }
+          return clean;
+        }
+        function receiptContentType(file) {
+          if (file.type) return file.type;
+          return /\.pdf$/i.test(file.name) ? "application/pdf" : "application/octet-stream";
+        }
+        function isReceiptFile(file) {
+          if (file.type) return file.type.indexOf("image/") === 0 || file.type === "application/pdf";
+          return /\.(png|jpe?g|gif|webp|heic|heif|bmp|pdf)$/i.test(file.name);
+        }
+        function receiptFallbackHref(nome, email) {
+          var itens = lastOrderItems.map(function (i) { return i.titulo; }).join(", ");
+          var body = "Olá! Segue em anexo o comprovante do Pix.\n\n" +
+            "Nome: " + (nome || "") + "\n" +
+            "E-mail para receber o ebook: " + (email || "") + "\n" +
+            "Compra: " + itens + "\n" +
+            "Total: R$ " + fmt(lastAmount || 0) + "\n" +
+            "Código da compra: " + lastTxid + "\n";
+          return "mailto:bibliotecadotomito@gmail.com?subject=" +
+            encodeURIComponent("Comprovante Pix - " + lastTxid) +
+            "&body=" + encodeURIComponent(body);
+        }
+        function fetchWithTimeout(url, options, ms) {
+          if (typeof AbortController === "undefined") return fetch(url, options);
+          var ctrl = new AbortController();
+          var timer = setTimeout(function () { ctrl.abort(); }, ms);
+          options.signal = ctrl.signal;
+          return fetch(url, options).then(function (r) {
+            clearTimeout(timer);
+            return r;
+          }, function (e) {
+            clearTimeout(timer);
+            throw e;
+          });
+        }
+
+        $("#receiptFile").addEventListener("change", function (ev) {
+          var file = ev.target.files && ev.target.files[0];
+          var els = receiptEls();
+          els.file.classList.remove("invalid");
+          els.file.removeAttribute("aria-invalid");
+          if (!receiptSent) clearReceiptStatus();
+          els.fileName.textContent = file
+            ? file.name + " (" + (file.size / (1024 * 1024)).toFixed(1).replace(".", ",") + " MB)"
+            : "Nenhum arquivo escolhido";
+        });
+
+        $("#receiptForm").addEventListener("submit", function (ev) {
+          ev.preventDefault();
+          if (receiptSending || receiptSent) return;
+          var els = receiptEls();
+          var nome = els.nome.value.trim();
+          var email = els.email.value.trim().toLowerCase();
+          var file = els.file.files && els.file.files[0];
+
+          [els.nome, els.email, els.file].forEach(function (el) {
+            el.classList.remove("invalid");
+            el.removeAttribute("aria-invalid");
+          });
+          function invalid(el, msg) {
+            el.classList.add("invalid");
+            el.setAttribute("aria-invalid", "true");
+            els.fallbackLink.href = receiptFallbackHref(nome, email);
+            setReceiptStatus("error", msg);
+            el.focus();
+          }
+          if (!lastOrderItems.length || !lastAmount || !lastTxid) {
+            els.fallbackLink.href = receiptFallbackHref(nome, email);
+            setReceiptStatus("error", "Não consegui identificar esta compra. Fecha e abre a compra de novo, ou envia o comprovante pelo e-mail abaixo.");
+            return;
+          }
+          if (nome.length < 2) { invalid(els.nome, "Informa teu nome para enviar o comprovante."); return; }
+          if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) { invalid(els.email, "Confere o e-mail: é para ele que o ebook vai ser enviado."); return; }
+          if (!file) { invalid(els.file, "Anexa o comprovante do Pix (foto, print ou PDF) antes de enviar."); return; }
+          if (!isReceiptFile(file)) { invalid(els.file, "Esse arquivo não serve como comprovante. Anexa uma imagem (foto ou print) ou um PDF."); return; }
+          if (file.size === 0) { invalid(els.file, "Esse arquivo está vazio. Anexa o comprovante de novo."); return; }
+          if (file.size > RECEIPT_MAX_BYTES) { invalid(els.file, "O comprovante passou de 10 MB. Anexa uma imagem menor ou um PDF menor."); return; }
+
+          clearReceiptStatus();
+          receiptSending = true;
+          setReceiptFieldsEnabled(false);
+          els.btn.textContent = "Enviando...";
+
+          var fileKey = file.name + "|" + file.size + "|" + file.lastModified;
+          var path = receiptUploads[fileKey];
+          var uploadStep;
+          if (path) {
+            uploadStep = Promise.resolve(path);
+          } else {
+            path = lastTxid + "-" + safeFileName(file.name);
+            if (receiptUsedPaths[path]) {
+              var dot = path.lastIndexOf(".");
+              var n = 2, candidate;
+              do {
+                candidate = dot > 0 ? path.slice(0, dot) + "-" + n + path.slice(dot) : path + "-" + n;
+                n++;
+              } while (receiptUsedPaths[candidate]);
+              path = candidate;
+            }
+            uploadStep = fetchWithTimeout(
+              SUPABASE_URL + "/storage/v1/object/comprovantes/" + encodeURIComponent(path),
+              {
+                method: "POST",
+                headers: {
+                  "apikey": SUPABASE_ANON_KEY,
+                  "Authorization": "Bearer " + SUPABASE_ANON_KEY,
+                  "Content-Type": receiptContentType(file)
+                },
+                body: file
+              },
+              60000
+            ).then(function (r) {
+              /* 409 = arquivo já está lá (ex.: envio anterior que estourou o tempo) */
+              if (!r.ok && r.status !== 409) throw new Error("upload " + r.status);
+              receiptUploads[fileKey] = path;
+              receiptUsedPaths[path] = true;
+              return path;
+            });
+          }
+
+          uploadStep.then(function (comprovantePath) {
+            return fetchWithTimeout(SUPABASE_URL + "/rest/v1/pedidos_ebooks", {
+              method: "POST",
+              headers: {
+                "apikey": SUPABASE_ANON_KEY,
+                "Authorization": "Bearer " + SUPABASE_ANON_KEY,
+                "Content-Type": "application/json",
+                "Prefer": "return=minimal"
+              },
+              body: JSON.stringify({
+                nome: nome,
+                email: email,
+                itens: lastOrderItems,
+                total: round2(lastAmount),
+                txid: lastTxid,
+                comprovante_path: comprovantePath,
+                status: "aguardando_pagamento"
+              })
+            }, 30000);
+          }).then(function (r) {
+            if (!r.ok) throw new Error("pedido " + r.status);
+            receiptSending = false;
+            receiptSent = true;
+            els.btn.textContent = "Comprovante enviado ✓";
+            setReceiptStatus("success", "Comprovante enviado! Você receberá o ebook no e-mail informado após a confirmação do pagamento.");
+            els.status.focus();
+          }).catch(function () {
+            receiptSending = false;
+            setReceiptFieldsEnabled(true);
+            els.btn.textContent = "Enviar comprovante";
+            els.fallbackLink.href = receiptFallbackHref(nome, email);
+            setReceiptStatus("error", "Não consegui enviar agora. Confere tua internet e toca em Enviar comprovante para tentar de novo — ou envia pelo e-mail abaixo.");
+            els.status.focus();
+          });
         });
 
         updatePrices();
